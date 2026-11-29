@@ -68,8 +68,26 @@ class SinusoidsPositionEmbedding(nn.Module):
         scaled_time = torch.arange(self.length)[:, np.newaxis] * inv_timescales[np.newaxis, :]
         return torch.cat([torch.sin(scaled_time), torch.cos(scaled_time)], dim=1)
 
+    def get_embedding(self, seqlen: int, device=None, dtype=None):
+        pe = self.positional_embedding
+        if (pe.device.type == "meta" or pe.numel() == 0 or not bool(torch.isfinite(pe).all())
+                or float(pe.float().abs().mean()) < 1e-2):
+            # transformers >= 5 can leave this persistent=False buffer meta / uninitialised / all-zero after
+            # from_pretrained() (2026-11-30 fix: all-zero and NaN both observed). It is pure derived math
+            # (length x channels), so recompute it and cache the real values.
+            pe = self.compute_default_singular_positional_embedding().to(
+                device=pe.device if pe.device.type != "meta" else "cpu")
+            try:
+                with torch.no_grad():
+                    self.positional_embedding = pe
+            except Exception:
+                pass
+        if device is not None or dtype is not None:
+            pe = pe.to(device=device, dtype=dtype)
+        return pe[:seqlen, :]
+
     def forward(self, seqlen: int):
-        return self.positional_embedding[:seqlen, :]
+        return self.get_embedding(seqlen)
 
 
 class Qwen3ASRAudioAttention(nn.Module):
@@ -264,7 +282,7 @@ class Qwen3ASREncoder(PreTrainedModel):
         conv_out = self.conv_out(
             conv_out.permute(0, 3, 1, 2).contiguous().view(total_chunks, time_steps, conv_channels * freq_bins)
         )
-        conv_out = conv_out + self.positional_embedding.positional_embedding[:time_steps].to(conv_out.dtype)
+        conv_out = conv_out + self.positional_embedding.get_embedding(time_steps, device=conv_out.device, dtype=conv_out.dtype)
 
         chunk_post_cnn_lens = self._post_cnn_length(
             input_features_mask.view(batch_size, num_chunks, chunk_len).sum(dim=-1).reshape(-1).to(torch.long)

@@ -80,8 +80,18 @@ class SinusoidsPositionEmbedding(nn.Module):
         # the cached buffer; this is a tiny (length x channels) tensor so
         # recomputing is effectively free.
         pe = self.positional_embedding
-        if pe.device.type == "meta" or pe.numel() == 0 or torch.isnan(pe).any():
-            pe = self.compute_default_singular_positional_embedding()
+        if (pe.device.type == "meta" or pe.numel() == 0 or not bool(torch.isfinite(pe).all())
+                or float(pe.float().abs().mean()) < 1e-2):
+            # transformers >= 5 can leave this persistent=False buffer meta / uninitialised / all-zero after
+            # from_pretrained() (2026-11-30 fix: all-zero and NaN both observed). It is pure derived math
+            # (length x channels), so recompute it and cache the real values.
+            pe = self.compute_default_singular_positional_embedding().to(
+                device=pe.device if pe.device.type != "meta" else "cpu")
+            try:
+                with torch.no_grad():
+                    self.positional_embedding = pe
+            except Exception:
+                pass
         if device is not None or dtype is not None:
             pe = pe.to(device=device, dtype=dtype)
         return pe[:seqlen, :]
