@@ -1,0 +1,34 @@
+{
+ "NT": {
+  "n": 4286,
+  "accuracy": 50.61,
+  "splits": {
+   "test": 858,
+   "train": 3428
+  }
+ },
+ "EM": {
+  "n": 3942,
+  "accuracy": 36.94,
+  "splits": {
+   "test": 814,
+   "train": 3128
+  }
+ },
+ "EMM": {
+  "n": 486,
+  "accuracy": 39.92,
+  "splits": {
+   "test": 105,
+   "train": 381
+  }
+ },
+ "PARA": {
+  "n": 975,
+  "accuracy": 28.1,
+  "splits": {
+   "train": 975
+  }
+ },
+ "mean_of_four": 38.89
+}
