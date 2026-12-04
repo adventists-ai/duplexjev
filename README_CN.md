@@ -202,6 +202,8 @@ python -c "from duplexjev.remote import ApiClient; print(ApiClient('https://api.
 **自部署：**`vllm serve adventists-ai/DuplexJev-4B-Para`（约 10 GB 显存），配 `duplexjev-vllm` 插件（[快速上手](#快速上手)）·
 **Pipecat：**`pip install pipecat-duplexjev` · **LiveKit Agents：**`pip install livekit-plugins-duplexjev`（[integrations/livekit](integrations/livekit)）：基于音频的话轮检测，同一次前向顺带给出情绪和非语言声音。
 
+**社区项目：**[livekit-plugins-duplexjev-detectors](https://di-osc.github.io/livekit-plugins-chinese/plugins/duplexjev-detectors)，由 [@di-osc](https://github.com/di-osc) 维护：基于 DuplexJev 的 LiveKit 话轮检测与打断检测插件，在 livekit-plugins-duplexjev 的话轮检测能力基础上增加打断检测。
+
 > 🏢 **要用在产品里？** AI降临派的全双工对话接口已服务 **300 多款 AI 硬件、10 万多台终端**。
 > 呼叫中心、车载助手、智能硬件、语音 Agent 平台：权重为 CC BY-NC 4.0，我们提供**商用授权和托管的
 > Speech-to-Decision API**。联系 **jiejin@adventists.ai**。

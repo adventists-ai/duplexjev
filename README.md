@@ -215,6 +215,8 @@ python -c "from duplexjev.remote import ApiClient; print(ApiClient('https://api.
 **Self-host:** `vllm serve adventists-ai/DuplexJev-4B-Para` (~10 GB GPU) with the `duplexjev-vllm` plugin ([Quick start](#quick-start)) ·
 **Pipecat:** `pip install pipecat-duplexjev` · **LiveKit Agents:** `pip install livekit-plugins-duplexjev` ([integrations/livekit](integrations/livekit)) — audio end-of-turn detection, plus emotion and non-verbal sounds from the same pass.
 
+**Community:** [livekit-plugins-duplexjev-detectors](https://di-osc.github.io/livekit-plugins-chinese/plugins/duplexjev-detectors), maintained by [@di-osc](https://github.com/di-osc): LiveKit end-of-turn and barge-in detection built on DuplexJev, adding barge-in detection on top of `livekit-plugins-duplexjev`.
+
 > 🏢 **Building a product?** Our full-duplex voice API already runs on **300+ AI hardware products and 100,000+ devices**.
 > Contact centres, in-car assistants, devices, voice-agent platforms: weights are CC BY-NC 4.0, and we offer
 > **commercial licences and a hosted Speech-to-Decision API**. Email **jiejin@adventists.ai**.
