@@ -12,12 +12,18 @@
 <h1 align="center">不转写，直接判断。</h1>
 
 <p align="center">
+  <a href="https://huggingface.co/adventists-ai/DuplexJev-27B"><img src="https://img.shields.io/badge/%F0%9F%86%95%20DuplexJev%20v2.0-27B%20%C2%B7%20Apache--2.0%20%C2%B7%20Hugging%20Face-FFD21E?style=for-the-badge" alt="DuplexJev v2.0"></a>
+  <a href="https://www.modelscope.cn/models/AdventistsAI/DuplexJev-27B"><img src="https://img.shields.io/badge/%E9%AD%94%E6%90%AD-DuplexJev--27B-624aff?style=for-the-badge" alt="魔搭"></a>
+</p>
+
+<p align="center">
   <b>DuplexJev 是语音的 System One 模型（JEV 式决策模型）：原始音频进，带概率的判断出。语音智能体的耳朵。</b><br>
   用户说完了吗？我该不该停？他生气了吗？该接哪句垫词？<br>
+  🆕 <b>v2.0：<a href="https://huggingface.co/adventists-ai/DuplexJev-27B">DuplexJev-27B</a></b>，新一代，一张卡部署，许可改为 <b>Apache-2.0</b>。对比我们的 32B：韵律 71 → 92，重音含义 91 → 96，中文话轮误打断 41% → 35%。<br>
   全部直接从原始语音读出，<b>一次前向</b>：<b>10 个判断 92 毫秒</b>，比 ASR → LLM 级联<b>快 21 倍</b>，
   <b>每百万次判断不到 0.5 美元</b>，新增一种判断只要<b>写一行文字</b>。<br>
   🏆 <b>副语言理解 SOTA</b>：在 <a href="https://arxiv.org/abs/2510.10444">LISTEN</a>、StressTest、MSPB 三个公开基准合计上，
-  同一批题超过 <b>Gemini 3.8 Flash、Gemini 3.8 Live、GPT-realtime-2.1、GPT-audio-1.5 和 Qwen3-Omni</b>。<br>
+  DuplexJev-27B 得 <b>51.5</b>，同一批题超过 <b>Gemini 3.8 Flash（47.8）、Gemini 3.8 Live、GPT-realtime-2.1、GPT-audio-1.5 和 Qwen3-Omni</b>。<br>
   👁️ <b>它还看得见。</b><a href="https://huggingface.co/adventists-ai/DuplexJev-32B-Vision">DuplexJev-32B-Vision</a> 在同一次前向里把声音和画面对照着判断（预览版）——<a href="https://huggingface.co/spaces/BitKnight/DuplexJev-Vision">传张照片、录句话试试</a>。<br>
   🗣️ <b>它还会开口说话了。</b>我们的开源全双工语音模型 <a href="https://github.com/adventists-ai/sophon-realtime/blob/main/tag/README_CN.md">Sophon-Realtime v1</a> 用 DuplexJev 当耳朵：听得懂语气，也说得出语气。现已开源：<a href="https://github.com/adventists-ai/sophon-realtime/blob/main/tag/README_CN.md">Tag 版</a>和 <a href="https://github.com/adventists-ai/sophon-realtime/blob/main/flash/README_CN.md">Flash 版</a>，各自一张显卡即可部署。
 </p>
@@ -38,6 +44,8 @@
   <a href="https://huggingface.co/spaces/BitKnight/DuplexJev"><img src="https://img.shields.io/badge/%F0%9F%A4%97-HF%20%E6%BC%94%E7%A4%BA-orange" alt="HF 演示"></a>
   <a href="https://huggingface.co/spaces/BitKnight/DuplexJev-Vision"><img src="https://img.shields.io/badge/%F0%9F%91%81%EF%B8%8F-%E8%A7%86%E8%A7%89%E7%89%88%E6%BC%94%E7%A4%BA-0EA5E9" alt="视觉版演示"></a>
 </p>
+
+<p align="center"><a href="https://huggingface.co/adventists-ai/DuplexJev-27B"><img src="docs/assets/duplexjev_v2_vs_v15.png" alt="DuplexJev-27B v2.0 对比 DuplexJev-32B-Para v1.5" width="820"></a></p>
 
 <p align="center"><img src="docs/assets/race.gif" alt="十个判断：DuplexJev 92 毫秒，ASR → LLM 1,978 毫秒，同一张 H200" width="820"></p>
 <p align="center"><sub>▶ <a href="docs/assets/duplexjev_launch_zh.mp4">看 2 分半中文介绍视频（有声音）</a> · 画面里的答案都是模型真实输出</sub></p>
@@ -148,7 +156,8 @@ DuplexJev-32B-Stress 在短音频上的真实输出（vLLM，两种选项顺序�
 
 | 模型 | **合计** | LISTEN 四项平均 | MSPB |
 |---|---:|---:|---:|
-| 🤗 **DuplexJev-32B-Para v1.3**（开源） | **50.2** | **34.5** | **77.3** |
+| 🤗 **DuplexJev-27B v2.0**（开源，Apache-2.0） | **51.5** | **35.5** | **90.6** |
+| 🤗 DuplexJev-32B-Para v1.3（开源） | 50.2 | 34.5 | 77.3 |
 | Gemini 3.8 Flash | 47.8 | 31.9 | 67.2 |
 | Qwen3-Omni-30B | 45.0 | 32.5 | 71.9 |
 | Gemini 3.1 Pro | 41.0 | 29.0 | 54.7 |
@@ -158,17 +167,16 @@ DuplexJev-32B-Stress 在短音频上的真实输出（vLLM，两种选项顺序�
 
 **领先多少：**
 
-- **合计：**比 Gemini 3.8 Flash 高 2.4，比 Qwen3-Omni 高 5.2，比 Gemini 3.8 Live 高 10.2，比 GPT-realtime-2.1 高 14.6。
-- **11 个语料里 8 个第一或并列第一**（对比 Gemini 3.8 Flash 和 Qwen3-Omni）。
-- **从没听过的声音里，听出字面里没有的情绪**（LISTEN 中性文本，TESS）：**38.3**，Qwen3-Omni 25.5，Gemini 3.8 Flash 17.0。
-- **完全没有字时的情绪**（LISTEN 笑声、叹气、呼吸，全集）：**28.1**，此前公开最好为 Qwen3-Omni 的 21.0。
-- **韵律（MSPB）77.3**，七个模型里最高。
+- **合计：**比 Gemini 3.8 Flash 高 3.7，比 Qwen3-Omni 高 6.5，比 Gemini 3.8 Live 高 11.5，比 GPT-realtime-2.1 高 15.9。
+- **11 个语料里 7 个第一或并列第一**（对比 Gemini 3.8 Flash 和 Qwen3-Omni）。
+- **在没训练过的语料上，听出字面里没有的情绪**（LISTEN 中性文本：TESS、SAVEE、RAVDESS 等）：**43.9**，Qwen3-Omni 28.0，Gemini 3.8 Flash 26.2。
+- **韵律（MSPB）90.6**，所有对比模型里最高（Qwen3-Omni 71.9，Gemini 3.8 Flash 67.2）。
 - **两家的实时旗舰都不如自家的离线模型**（Gemini 3.8 Live 低于 3.8 Flash，GPT-realtime-2.1 低于 GPT-audio-1.5），
   而实时听出语气，恰恰是语音智能体最需要的能力。
 
-<sub>StressTest 上 Gemini 3.8 Flash 领先（89.0 对 86.5）；字面本身带情绪时通用模型更好（MELD 对话情绪：Qwen3-Omni 59.6，我们 38.5），
+<sub>StressTest 上 Gemini 3.8 Flash 领先（89.0 对 87.0）；字面本身带情绪时通用模型更好（MELD 对话情绪：Qwen3-Omni 59.6，我们 38.5），
 对话情绪数据已列入下一轮训练。感谢 Dipankar Sarkar 建议这样划分：LISTEN 里的 ESD、CREMA-D 题目在我们的训练数据中，不计入头条；
-算上它们共 1,128 题，DuplexJev 为 50.9。逐项成绩、测试方法和每个模型的原始回答：[详细成绩](#与闭源模型对比含实时旗舰)、[`benchmarks/paraling_compare`](benchmarks/paraling_compare)。</sub>
+算上它们共 1,128 题，DuplexJev-27B 为 52.5。逐项成绩、测试方法和每个模型的原始回答：[详细成绩](#与闭源模型对比含实时旗舰)、[`benchmarks/paraling_compare`](benchmarks/paraling_compare)。</sub>
 
 ## 🥇 分项成绩
 
@@ -177,10 +185,10 @@ DuplexJev-32B-Stress 在短音频上的真实输出（vLLM，两种选项顺序�
 | 任务 | 评测集 | **DuplexJev** | 次好 |
 |---|---|---:|---|
 | 重读的是哪个词，中 / 英 | 留出句† | **95.5 / 96.0** | 71.5 / 88.5 Gemini 3.8 Flash |
-| 由重音判断意思 | DEBATE 留出句† | **93.0** | 79.5 Gemini 3.8 Flash |
+| 由重音判断意思 | DEBATE 留出句† | **97.0** | 79.5 Gemini 3.8 Flash |
 | 从声音听情绪，四分类 | ESD + CREMA-D† | **92.0** | 46.0 Qwen3-Omni-30B |
 | 说话方式（耳语、大喊、快……） | EARS 留出说话人† | **79.5** | 68.5 Gemini 3.1 Pro |
-| 韵律 | MSPB | **77.3** | 71.9 Qwen3-Omni-30B |
+| 韵律 | MSPB | **90.6** | 71.9 Qwen3-Omni-30B |
 | 情绪：字面中性 | LISTEN 全集 | **50.6** | 34.9 Gemini 2.5 Pro（公开成绩） |
 | 笑 / 呼吸 / 咳嗽 / 叹气，AUC | NonverbalTTS 测试集（训练未见） | **0.88 / 0.81 / 0.85 / 0.80** | 0.71 / 0.75 / 0.85 / 0.76 AudioSet AST 检测器 |
 | 话轮动作，零样本，中 / 英 | CoDeTT | **69.2 / 70.0** | 59.5 / 65.4 最好的专用话轮模型（NAMO-Turn / FireRedChat） |

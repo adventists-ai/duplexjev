@@ -6,6 +6,7 @@ The numbers in the README's "Against closed models, realtime flagships included"
 |---|---|
 | `items/items.jsonl` | the 2,102 questions: set, item id, language, audio file name, question, options (in the order every closed model saw them), gold option |
 | `items/listen_sources.json` | LISTEN item id → source corpus (used for the "unseen corpora only" row) |
+| `answers/duplexjev_v2.0.json` | set → item id → DuplexJev-27B v2.0 prediction (option index), same single-token readout |
 | `answers/duplexjev_v1.3.json` | set → item id → DuplexJev-32B-Para v1.3 prediction (option index), same readout as v1.2 |
 | `answers/duplexjev_qwen3omni.json` | set → item id → `[Qwen3-Omni-30B-A3B prediction, DuplexJev-32B-Para v1.2 prediction]` (option index). Both are single-token readouts with options rotated and averaged |
 | `answers/<model>.jsonl` | one line per item for each closed model: parsed prediction, gold, the model's raw answer (first 200 characters) |
@@ -16,7 +17,7 @@ The numbers in the README's "Against closed models, realtime flagships included"
 | `run_glive.py` | Gemini Live (`gemini-3.8-live`): the question first, then the audio streamed as realtime input inside one manual activity (VAD off). The model can only answer by voice, so its output transcription is parsed |
 
 ```bash
-python score.py                                   # all models, headline 1,035 items
+python score.py                                   # all models (DuplexJev v2.0 first), headline 1,035 items
 python score.py --include-train-corpora           # 1,128 items, ESD / CREMA-D included
 python score.py --by-corpus                       # + LISTEN per source corpus (e.g. MELD)
 python score.py gemini-3.8-live gpt-realtime-2.1  # only items these two answered

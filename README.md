@@ -12,12 +12,17 @@
 <h1 align="center">Stop transcribing to decide.</h1>
 
 <p align="center">
+  <a href="https://huggingface.co/adventists-ai/DuplexJev-27B"><img src="https://img.shields.io/badge/%F0%9F%86%95%20DuplexJev%20v2.0-27B%20%C2%B7%20Apache--2.0%20%C2%B7%20on%20Hugging%20Face-FFD21E?style=for-the-badge" alt="DuplexJev v2.0 on Hugging Face"></a>
+</p>
+
+<p align="center">
   <b>DuplexJev is a System One model for speech: raw audio in, typed decisions out. The ears of a voice agent.</b><br>
   Has the user finished? Should I stop talking? Are they angry? Which filler fits?<br>
+  🆕 <b>v2.0: <a href="https://huggingface.co/adventists-ai/DuplexJev-27B">DuplexJev-27B</a></b>, a new generation on one GPU, now <b>Apache-2.0</b>: prosody 71 → 92, stress meaning 91 → 96, Chinese end-of-turn errors 41% → 35% against our 32B.<br>
   Every answer straight from raw speech, in <b>one forward pass</b>: <b>10 decisions in 92 ms</b>, <b>21× faster</b> than ASR → LLM,
   under <b>$0.50 per million decisions</b>, and a new kind of decision is <b>one line of text</b>.<br>
   🏆 <b>State of the art in paralinguistic understanding</b> on public benchmarks (<a href="https://arxiv.org/abs/2510.10444">LISTEN</a>, StressTest and MSPB combined):
-  ahead of <b>Gemini 3.8 Flash, Gemini 3.8 Live, GPT-realtime-2.1, GPT-audio-1.5 and Qwen3-Omni</b> on the same questions.<br>
+  DuplexJev-27B scores <b>51.5</b>, ahead of <b>Gemini 3.8 Flash (47.8), Qwen3-Omni, Gemini 3.8 Live, GPT-realtime-2.1 and GPT-audio-1.5</b> on the same questions.<br>
   👁️ <b>It also sees.</b> <a href="https://huggingface.co/adventists-ai/DuplexJev-32B-Vision">DuplexJev-32B-Vision</a> checks the voice against a picture in the same pass (preview) — <a href="https://huggingface.co/spaces/BitKnight/DuplexJev-Vision">try it with a photo + your voice</a>.<br>
   🗣️ <b>Now it talks back.</b> <a href="https://github.com/adventists-ai/sophon-realtime/tree/main/tag">Sophon-Realtime v1</a>, our open full-duplex voice model, uses DuplexJev as its ears: it hears your tone and speaks with one. Now open source: <a href="https://github.com/adventists-ai/sophon-realtime/tree/main/tag">Tag</a> and <a href="https://github.com/adventists-ai/sophon-realtime/tree/main/flash">Flash</a>, one GPU each.
 </p>
@@ -39,6 +44,8 @@
   <a href="https://github.com/adventists-ai/sophon-realtime"><img src="https://img.shields.io/badge/Sophon--Realtime-full--duplex%20voice%20model-22D3A6" alt="Sophon-Realtime"></a>
 </p>
 
+<p align="center"><a href="https://huggingface.co/adventists-ai/DuplexJev-27B"><img src="docs/assets/duplexjev_v2_vs_v15.png" alt="DuplexJev-27B v2.0 vs DuplexJev-32B-Para v1.5" width="820"></a></p>
+
 <p align="center"><img src="docs/assets/race.gif" alt="Ten decisions: DuplexJev 92 ms vs ASR → LLM 1,978 ms on the same H200" width="820"></p>
 <p align="center"><sub>▶ <a href="docs/assets/duplexjev_launch.mp4">Watch the 2-minute video (with sound)</a> · answers shown are real model outputs</sub></p>
 
@@ -58,7 +65,7 @@ Each answer comes with its probability, so you also get a confidence score.
 | 50 questions over a 5k-token context | **5.5 s** | 111.5 s |
 | cost | under **$0.50 per million decisions** (4B) | |
 | a new kind of decision | **one line of text at runtime** | new data, new model |
-| hardware | **~10 GB** (4B) · one 80 GB GPU (32B) | |
+| hardware | **~10 GB** (4B) · one 80 GB GPU (27B) | |
 
 **What it can decide, from one clip:**
 
@@ -158,7 +165,8 @@ training data, and every model answered the same items.
 
 | model | **combined** | LISTEN, 4-condition mean | MSPB |
 |---|---:|---:|---:|
-| 🤗 **DuplexJev-32B-Para v1.3** (open) | **50.2** | **34.5** | **77.3** |
+| 🤗 **DuplexJev-27B v2.0** (open, Apache-2.0) | **51.5** | **35.5** | **90.6** |
+| 🤗 DuplexJev-32B-Para v1.3 (open) | 50.2 | 34.5 | 77.3 |
 | Gemini 3.8 Flash | 47.8 | 31.9 | 67.2 |
 | Qwen3-Omni-30B | 45.0 | 32.5 | 71.9 |
 | Gemini 3.1 Pro | 41.0 | 29.0 | 54.7 |
@@ -168,18 +176,17 @@ training data, and every model answered the same items.
 
 **How far ahead:**
 
-- **Combined:** +2.4 over Gemini 3.8 Flash, +5.2 over Qwen3-Omni, +10.2 over Gemini 3.8 Live and +14.6 over GPT-realtime-2.1.
-- **First or tied first on 8 of 11 corpora** against Gemini 3.8 Flash and Qwen3-Omni.
-- **Emotion the words do not carry, on voices it has never heard** (LISTEN neutral text, TESS): **38.3**, against 25.5 for Qwen3-Omni and 17.0 for Gemini 3.8 Flash.
-- **Emotion with no words at all** (LISTEN laughs, sighs, breaths, full set): **28.1** against 21.0 for the best published result (Qwen3-Omni).
-- **Prosody (MSPB): 77.3**, the highest of the seven models.
+- **Combined:** +3.7 over Gemini 3.8 Flash, +6.5 over Qwen3-Omni, +11.5 over Gemini 3.8 Live and +15.9 over GPT-realtime-2.1.
+- **First or tied first on 7 of 11 corpora** against Gemini 3.8 Flash and Qwen3-Omni.
+- **Emotion the words do not carry, on corpora it was never trained on** (LISTEN neutral text: TESS, SAVEE, RAVDESS …): **43.9**, against 28.0 for Qwen3-Omni and 26.2 for Gemini 3.8 Flash.
+- **Prosody (MSPB): 90.6**, the highest of the models compared (Qwen3-Omni 71.9, Gemini 3.8 Flash 67.2).
 - **The realtime flagships trail their own offline models** (Gemini 3.8 Live below 3.8 Flash, GPT-realtime-2.1 below GPT-audio-1.5),
   yet hearing tone in real time is exactly what a voice agent needs.
 
-<sub>Gemini 3.8 Flash leads StressTest (89.0 vs 86.5), and general models lead when the words themselves carry the emotion
+<sub>Gemini 3.8 Flash leads StressTest (89.0 vs 87.0), and general models lead when the words themselves carry the emotion
 (MELD dialogue: 59.6 for Qwen3-Omni vs 38.5); dialogue emotion data is in our next training round. Thanks to Dipankar Sarkar for
 suggesting the split: LISTEN's ESD and CREMA-D items (in our training data) are left out of the headline; with them, 1,128 items,
-DuplexJev scores 50.9. Per-test table, protocol and every model's raw answer: [Detailed results](#against-closed-models-realtime-flagships-included),
+DuplexJev-27B scores 52.5. Per-test table, protocol and every model's raw answer: [Detailed results](#against-closed-models-realtime-flagships-included),
 [`benchmarks/paraling_compare`](benchmarks/paraling_compare).</sub>
 
 ## 🥇 Task by task
@@ -189,10 +196,10 @@ Ahead of dedicated models and closed flagships on most decision tasks we measure
 | task | benchmark | **DuplexJev** | next best |
 |---|---|---:|---|
 | which word is stressed, zh / en | held-out sentences† | **95.5 / 96.0** | 71.5 / 88.5 Gemini 3.8 Flash |
-| what the stress means | DEBATE held-out† | **93.0** | 79.5 Gemini 3.8 Flash |
+| what the stress means | DEBATE held-out† | **97.0** | 79.5 Gemini 3.8 Flash |
 | emotion from the voice, 4-way | ESD + CREMA-D† | **92.0** | 46.0 Qwen3-Omni-30B |
 | speaking style (whisper, shout, fast …) | EARS held-out speakers† | **79.5** | 68.5 Gemini 3.1 Pro |
-| prosody | MSPB | **77.3** | 71.9 Qwen3-Omni-30B |
+| prosody | MSPB | **90.6** | 71.9 Qwen3-Omni-30B |
 | emotion, neutral words | LISTEN, full set | **50.6** | 34.9 Gemini 2.5 Pro (published) |
 | laughter / breathing / cough / sigh, AUC | NonverbalTTS test (unseen) | **0.88 / 0.81 / 0.85 / 0.80** | 0.71 / 0.75 / 0.85 / 0.76 AudioSet AST tagger |
 | turn action, zero-shot, zh / en | CoDeTT | **69.2 / 70.0** | 59.5 / 65.4 best dedicated turn model (NAMO-Turn / FireRedChat) |
@@ -200,7 +207,8 @@ Ahead of dedicated models and closed flagships on most decision tasks we measure
 | gender | AISHELL-1, LibriSpeech | **93.8** | ~55 speech LLMs trained on transcripts |
 | voice vs. picture (preview) | held-out synthetic sets | **94.1 / 93.5** | 50 picture alone |
 
-<sub>† Test sets from corpora in our training data (held-out speakers or sentences); the other models are zero-shot.
+<sub>Best released DuplexJev model per row (DuplexJev-27B v2.0 for stress meaning and prosody).
+† Test sets from corpora in our training data (held-out speakers or sentences); the other models are zero-shot.
 Full tables: [Detailed results](#detailed-results).</sub>
 
 ## Quick start
