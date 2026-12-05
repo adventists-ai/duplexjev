@@ -1,5 +1,16 @@
 # Changelog
 
+## duplexjev-vllm 0.5.0 (2026-12)
+
+- **DuplexJev-27B (v2.0) support.** New architecture `DuplexJevHybridForConditionalGeneration` for hybrid language models
+  (attention + gated-delta-net layers, e.g. Qwen3.8-27B): declares `IsHybrid` so vLLM allocates the recurrent-state
+  cache, and M-RoPE positions for audio-only prompts. Registered only when the installed vLLM supports hybrid models;
+  older vLLM builds keep loading the other DuplexJev architectures.
+- New `"audio_align"` setting: right-padding each clip to a whole number of audio tokens is now optional. It stays on for
+  the existing checkpoints and is off by default for the hybrid architecture, which was trained without it.
+  `DJ_ALIGN=1/0` overrides the config either way.
+- Checked on DuplexJev-27B against the build used for its published evaluations: identical scores.
+
 ## 0.7.1 (2026-11-30)
 
 - **Fix: Qwen3-ASR encoder positional embedding under transformers ≥ 5.** The encoder's sinusoidal positional embedding is a

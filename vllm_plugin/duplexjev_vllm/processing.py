@@ -19,7 +19,8 @@ HOP = 160
 
 class DuplexJevProcessor:
     def __init__(self, feature_extractor, tokenizer, *, stack_factor: int = 2, encoder_ds_factor: int = 8,
-                 audio_context_size: int = 3000, audio_placeholder: str = "<|audio|>", full_length: bool = False):
+                 audio_context_size: int = 3000, audio_placeholder: str = "<|audio|>", full_length: bool = False,
+                 align: bool = True):
         self.audio_processor = feature_extractor  # vLLM reads the WhisperFeatureExtractor from here
         self.tokenizer = tokenizer
         self.stack_factor = stack_factor
@@ -30,6 +31,11 @@ class DuplexJevProcessor:
         # overrides the config either way.
         env = os.environ.get("DJ_FULL_LEN")
         self.full_length = (env == "1") if env in ("0", "1") else bool(full_length)
+        # Right-padding each clip to a whole number of audio tokens matches how the Qwen-3/VL checkpoints were trained.
+        # DuplexJev-27B was trained without it ("audio_align": false, or the hybrid architecture by default).
+        # DJ_ALIGN=1/0 overrides either way.
+        env = os.environ.get("DJ_ALIGN")
+        self.align = (env == "1") if env in ("0", "1") else bool(align)
         self.audio_context_size = audio_context_size
         self.audio_placeholder = audio_placeholder
         self.vocab = tokenizer.get_vocab()
@@ -37,6 +43,8 @@ class DuplexJevProcessor:
         self.audio_replacement_token_id = None
 
     def _align(self, a: np.ndarray) -> np.ndarray:
+        if not self.align:
+            return a if len(a) >= 2 * HOP else np.pad(a, (0, 2 * HOP - len(a)))
         step = HOP * self.encoder_ds_factor * self.stack_factor
         n = max(len(a), 2 * HOP)
         n = -(-n // step) * step
