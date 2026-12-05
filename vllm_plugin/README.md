@@ -4,8 +4,8 @@ vLLM plugin for [DuplexJev](https://github.com/adventists-ai/duplexjev) speech-d
 [`adventists-ai/DuplexJev-4B-Para`](https://huggingface.co/adventists-ai/DuplexJev-4B-Para).
 
 ```bash
-pip install "vllm[audio]>=0.29" "duplexjev-vllm>=0.4"
-vllm serve adventists-ai/DuplexJev-4B-Para --max-model-len 4096
+pip install "vllm[audio]>=0.29" "duplexjev-vllm>=0.5"
+vllm serve adventists-ai/DuplexJev-4B-Para --max-model-len 4096   # or adventists-ai/DuplexJev-27B (80 GB GPU)
 ```
 
 The plugin registers the architectures `DuplexJevForConditionalGeneration` (all Qwen-based DuplexJev models: 32B-Para, 4B-Para, …) and,
@@ -19,6 +19,18 @@ and the LLM run on vLLM's own code.
 Each question is one request with `max_tokens=1`; the answer is the next-token distribution over the option letters.
 A client that asks several questions about one clip concurrently is in
 [`examples/vllm_client.py`](https://github.com/adventists-ai/duplexjev/blob/main/examples/vllm_client.py).
+
+## DuplexJev-27B (0.5.0)
+
+`DuplexJevHybridForConditionalGeneration` serves [DuplexJev-27B](https://huggingface.co/adventists-ai/DuplexJev-27B),
+whose language model is hybrid (attention + gated-delta-net layers): the class declares vLLM's `IsHybrid`, so vLLM
+allocates the recurrent-state cache. It is registered only when the installed vLLM supports hybrid models. DuplexJev-27B
+was trained without padding clips to whole audio tokens; 0.5.0 turns that padding off for the hybrid architecture
+(config key `"audio_align"`, override with `DJ_ALIGN=1` / `DJ_ALIGN=0`).
+
+```bash
+vllm serve adventists-ai/DuplexJev-27B --max-model-len 4096
+```
 
 ## Full-length audio tokens (0.4.0)
 

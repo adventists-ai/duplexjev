@@ -32,7 +32,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2610.02638"><img src="https://img.shields.io/badge/arXiv-2610.02638-b31b1b" alt="arXiv"></a>
-  <a href="https://huggingface.co/adventists-ai"><img src="https://img.shields.io/badge/%F0%9F%A4%97-open%20weights%204B%20%C2%B7%2032B-yellow" alt="Hugging Face models"></a>
+  <a href="https://huggingface.co/adventists-ai"><img src="https://img.shields.io/badge/%F0%9F%A4%97-open%20weights%204B%20%C2%B7%2027B%20%C2%B7%2032B-yellow" alt="Hugging Face models"></a>
   <a href="https://www.modelscope.cn/organization/AdventistsAI"><img src="https://img.shields.io/badge/ModelScope-mirror-624aff" alt="ModelScope"></a>
   <a href="https://pypi.org/project/duplexjev/"><img src="https://img.shields.io/pypi/v/duplexjev" alt="PyPI"></a>
   <a href="https://adventists-ai.github.io/duplexjev/"><img src="https://img.shields.io/badge/project-page-0b7285" alt="Project page"></a>
@@ -113,7 +113,7 @@ Real outputs of DuplexJev-32B-Stress (vLLM, both option orders averaged) on shor
 LLM, and every runtime-declared question — *is the turn complete? which filler to play? who is speaking?* — is read
 as a **single-token, closed-set distribution**: no ASR decoding, no text decoding. Many questions, about one call or
 across many calls, share one forward pass. All released models are ready to serve with vLLM ([Models](#models)); we
-recommend **[DuplexJev-32B-Para](https://huggingface.co/adventists-ai/DuplexJev-32B-Para)**, or
+recommend **[DuplexJev-27B](https://huggingface.co/adventists-ai/DuplexJev-27B)** (v2.0, Apache-2.0), or
 **[DuplexJev-4B-Para](https://huggingface.co/adventists-ai/DuplexJev-4B-Para)** on smaller GPUs.
 
 ```
@@ -218,7 +218,7 @@ python -c "from duplexjev.remote import ApiClient; print(ApiClient('https://api.
 **Community:** [livekit-plugins-duplexjev-detectors](https://di-osc.github.io/livekit-plugins-chinese/plugins/duplexjev-detectors), maintained by [@di-osc](https://github.com/di-osc): LiveKit end-of-turn and barge-in detection built on DuplexJev, adding barge-in detection on top of `livekit-plugins-duplexjev`.
 
 > 🏢 **Building a product?** Our full-duplex voice API already runs on **300+ AI hardware products and 100,000+ devices**.
-> Contact centres, in-car assistants, devices, voice-agent platforms: weights are CC BY-NC 4.0, and we offer
+> Contact centres, in-car assistants, devices, voice-agent platforms: DuplexJev-27B is Apache-2.0 (the 32B / 4B models are CC BY-NC 4.0), and we offer
 > **commercial licences and a hosted Speech-to-Decision API**. Email **jiejin@adventists.ai**.
 
 ⭐ **Star the repo** to follow new abilities — image + voice and an open full-duplex pipeline are next.
@@ -248,8 +248,8 @@ How to write good questions (options, positions, templates): [docs/questions.md]
 **On your own GPU** with vLLM:
 
 ```bash
-pip install "vllm[audio]>=0.29" duplexjev-vllm
-vllm serve adventists-ai/DuplexJev-4B-Para --max-model-len 4096   # or adventists-ai/DuplexJev-32B-Para
+pip install "vllm[audio]>=0.29" "duplexjev-vllm>=0.5"
+vllm serve adventists-ai/DuplexJev-4B-Para --max-model-len 4096   # or adventists-ai/DuplexJev-27B (80 GB GPU, best)
 duplexjev quick call.wav --vllm http://localhost:8000/v1           # the default table against your server
 duplexjev gateway --vllm http://localhost:8000/v1 --port 8020      # this web demo + HTTP API in front of it
 ```
@@ -325,19 +325,20 @@ real photos of unseen speakers with their own voice 64.4, happy voices 81.7. Exa
 
 ## Models
 
-Four models, each **one repository with everything needed** (audio encoder + connector + LLM), served with
+Five models, each **one repository with everything needed** (audio encoder + connector + LLM), served with
 [vLLM](https://github.com/vllm-project/vllm) and a small plugin ([Quick start](#quick-start)). Same prompts and plugin for all.
 
 | model | use it for | GPU | highlights |
 |---|---|---|---|
-| ⭐ 🤗 [**DuplexJev-32B-Para**](https://huggingface.co/adventists-ai/DuplexJev-32B-Para) v1.5 | **best overall**: every ability, in Japanese, Korean, Vietnamese, Thai, Arabic, Russian too; hears the whole clip; best live turn-taking | one 80 GB GPU | Smart Turn 94.4 · eot-bench EN 17.7% @300 ms · StressTest 85.3 |
+| 🆕 ⭐ 🤗 [**DuplexJev-27B**](https://huggingface.co/adventists-ai/DuplexJev-27B) v2.0 | **new generation, best overall**: sharper stress, prosody and live turn-taking than the 32B; chats and reasons out loud; **Apache-2.0** | one 80 GB GPU | Smart Turn 95.1 · eot-bench EN 16.7% / ZH 35.0% @300 ms · MSPB 91.9 |
+| 🤗 [**DuplexJev-32B-Para**](https://huggingface.co/adventists-ai/DuplexJev-32B-Para) v1.5 | previous generation: every ability, in Japanese, Korean, Vietnamese, Thai, Arabic, Russian too; hears the whole clip; best live turn-taking | one 80 GB GPU | Smart Turn 94.4 · eot-bench EN 17.7% @300 ms · StressTest 85.3 |
 | ⭐ 🤗 [**DuplexJev-4B-Para**](https://huggingface.co/adventists-ai/DuplexJev-4B-Para) v1.4 | **small GPU**, every ability, also holds a normal conversation; **live turn-taking** close to the 32B; `duplexjev` default | ~10 GB | Smart Turn 92.9 · eot-bench EN 21.8% @300 ms · LISTEN emotion 30.9 |
 | 🤗 [**DuplexJev-4B-Para-LiveTurn**](https://huggingface.co/adventists-ai/DuplexJev-4B-Para-LiveTurn) | small GPU, **live end-of-turn** in LiveKit / Pipecat agents | ~10 GB | eot-bench false cut-offs at 300 ms: en **25.5%** / zh **38.8%** (Smart Turn v3.2: 35.2 / 42.9) |
 | 🤗 [**DuplexJev-32B-Vision**](https://huggingface.co/adventists-ai/DuplexJev-32B-Vision) (preview) | **voice + picture** in one question | one 80 GB GPU | stressed word vs red word 94.1 · face vs voice 93.5 (picture alone 50) · [try it](https://huggingface.co/spaces/BitKnight/DuplexJev-Vision) |
 
 All on [ModelScope](https://www.modelscope.cn/organization/AdventistsAI) too (same weights):
 `modelscope download --model AdventistsAI/DuplexJev-32B-Para --local_dir ./DuplexJev-32B-Para`, then `vllm serve ./DuplexJev-32B-Para`.
-Weights: CC BY-NC 4.0; commercial licences: jiejin@adventists.ai.
+Weights: DuplexJev-27B is Apache-2.0; the 32B / 4B models are CC BY-NC 4.0 (commercial licences: jiejin@adventists.ai).
 
 **Built on DuplexJev:** 🎙️ [**tag-tts**](tag-tts/) — CosyVoice3-0.5B trained with DuplexJev as the RL judge, so inline `[laughter]`, `[cough]`, `<strong>` tags actually happen in streaming TTS ([🤗](https://huggingface.co/adventists-ai/tag-tts) · [ModelScope](https://www.modelscope.cn/models/AdventistsAI/tag-tts), Apache-2.0).
 
@@ -346,16 +347,23 @@ connector checkpoints: **[docs/models.md](docs/models.md)**.
 
 ## News
 
+- **2026-12-05** · 🤗 [**DuplexJev-27B (v2.0)**](https://huggingface.co/adventists-ai/DuplexJev-27B): **new generation, Apache-2.0.** A 27B hybrid backbone that hears more than our 32B on one GPU: prosody (MSPB) 71.3 → **91.9**, stress meaning (DEBATE) 90.7 → **96.0**, Chinese end-of-turn false cut-offs at 300 ms 41.0 → **35.0%**, Smart Turn test set **95.1%**. Needs `duplexjev-vllm>=0.5`.
 - **2026-11-06** · 🗣️ [**Sophon-Realtime v1**](https://github.com/adventists-ai/sophon-realtime): DuplexJev now has a voice. Sophon-Realtime v1 is an open full-duplex voice model built on DuplexJev-32B-Para: VoiceBench 82.8 and Big Bench Audio 81.8% (#1 among open full-duplex models on both), and it laughs, sighs and clears its throat when the conversation calls for it. Released Nov 8, 2026 (Apache-2.0): start with the [Tag build](https://github.com/adventists-ai/sophon-realtime/tree/main/tag).
 - **2026-10-30** · 🎙️ [**tag-tts v1.1**](tag-tts/): two more RL rounds (GRPO, DuplexJev rewards, guided positives for stress). Stress on the tagged word 35.0 → **40.7%**, sigh 15.0 → **17.9%**, Seed-TTS zh / en / zh-hard 1.27 / 1.96 / 6.24. Same drop-in `llm.pt` on 🤗 [Hugging Face](https://huggingface.co/adventists-ai/tag-tts) and [ModelScope](https://www.modelscope.cn/models/AdventistsAI/tag-tts).
 - **2026-11-04** · 🤗 [**DuplexJev-4B-Para v1.4**](https://huggingface.co/adventists-ai/DuplexJev-4B-Para): **live turn-taking on the small model.** Retrained in one pass on the full mix and the true audio length, with the LiveTurn end-of-turn data added: Smart Turn v3.2 test set 71.0 → **92.9**, LiveKit eot-bench false cut-offs at 300 ms English 25.8 → **21.8%**, Chinese 42.9 → **39.6%**; emotion (LISTEN 25.6 → **30.9**, ESD zh 90.8 → **95.0**), stress (StressPresso 80.7 → **87.6**, DEBATE 87.7 → **91.8**) and coughs / sighs also improve. Needs `duplexjev-vllm>=0.4`; v1.3 stays available as revision `v1.3`.
 - **2026-11-03** · 🤗 [**DuplexJev-32B-Para v1.5**](https://huggingface.co/adventists-ai/DuplexJev-32B-Para): **hears the whole clip.** Every Qwen3-ASR-based DuplexJev so far dropped the last ~4% of each 30 s audio chunk (the encoder emits 6.5 audio tokens per second, not 6.25). Retrained on the true length: end of turn (Smart Turn test set 93.3 → **94.4**, Chinese 91.4 → **94.6**; eot-bench English false cut-offs at 300 ms 20.4 → **17.7%**), stress (StressTest 81.7 → **85.3**), emotion in natural speech (LISTEN 32.4 → **33.2**) and spoken QA all improve. Needs `duplexjev-vllm>=0.4` / `duplexjev>=0.7`, which read the new `audio_full_length` flag. v1.4 stays available as revision `v1.4`. [Release note](research/2026-11-full-length.md).
+
+<details>
+<summary>Older news</summary>
+
 - **2026-10-29** · 🎙️ [**tag-tts**](tag-tts/): **DuplexJev as the judge.** We used DuplexJev-32B-Para as the reward model to RL-train CosyVoice3-0.5B until its inline tags really happen in streaming TTS: laughter 62 → 100%, `<laughter>` 12 → 88%, cough 42 → 79%, stress on the tagged word 28.6 → 35.0%; Seed-TTS error zh / en 1.53 / 2.58 → 1.29 / 2.02. Weights (Apache-2.0) on 🤗 [Hugging Face](https://huggingface.co/adventists-ai/tag-tts) and [ModelScope](https://www.modelscope.cn/models/AdventistsAI/tag-tts); [`judge_tags.py`](tag-tts/judge_tags.py) scores your own TTS with DuplexJev.
 - **2026-10-22** · 🤗 [**DuplexJev-32B-Para v1.4**](https://huggingface.co/adventists-ai/DuplexJev-32B-Para) and [**DuplexJev-4B-Para v1.3**](https://huggingface.co/adventists-ai/DuplexJev-4B-Para): Japanese becomes a third language (FLEURS error 32B 32.7 → 11.6%, 4B 35.8 → 17.2%; conversational Japanese 11.1% / 13.1%); 32B also Korean 31.8 → 7.6%, Vietnamese 41.7 → 14.6%, plus much better Mandarin paralinguistics. Earlier versions stay available as revisions. [Release note](research/2026-10-japanese.md).
 - **2026-10-21** · 🤗 [**DuplexJev-4B-Para v1.2**](https://huggingface.co/adventists-ai/DuplexJev-4B-Para): hears Japanese, Korean, Vietnamese and Thai (FLEURS error ja 59.6 → 35.8%, ko 61.5 → 20.3%) and much more Mandarin paralinguistics (breath, lip smack, laughter, sniff, stressed word: 57–65% → 81–95% on held-out speakers). Paralinguistic benchmarks combined unchanged (47.6 vs 47.8). [Release note](research/2026-10-weak-languages.md).
 - **2026-10-15** · 🤗 [**DuplexJev-32B-Para v1.3**](https://huggingface.co/adventists-ai/DuplexJev-32B-Para): much better at hearing stress (StressTest 71.5 → 86.5, MSPB 68.0 → 77.3). Public paralinguistic benchmarks combined **50.2**, against 47.8 for Gemini 3.8 Flash.
 - **2026-10-15** · 🏆 Same questions for the realtime flagships (Gemini 3.8 Live, GPT-realtime-2.1) and GPT-audio-1.5, plus LiveKit eot-bench in all 14 languages.
 - **2026-10-14** · 🤗 [**DuplexJev-4B-Para-LiveTurn**](https://huggingface.co/adventists-ai/DuplexJev-4B-Para-LiveTurn): live end-of-turn on a ~10 GB GPU.
+
+</details>
 
 All releases: [docs/news.md](docs/news.md).
 
@@ -575,7 +583,7 @@ The paper code still contains paths from our cluster; see [docs/PATHS.md](docs/P
 
 ## License
 
-Code: Apache-2.0 ([LICENSE](LICENSE)). Complete models (DuplexJev-32B, DuplexJev-4B, DuplexJev-Gemma-31B): CC BY-NC 4.0, because their
+Code: Apache-2.0 ([LICENSE](LICENSE)). DuplexJev-27B (v2.0): Apache-2.0. Earlier complete models (DuplexJev-32B, DuplexJev-4B, DuplexJev-Gemma-31B): CC BY-NC 4.0, because their
 connectors were trained on emotion data. Connector weights: Apache-2.0, except those trained on emotion data
 (`-Emotion-` and `-Para-`), which are CC BY-NC 4.0 because ESD is licensed for research only. qa100: CC-BY-4.0.
 The frozen encoders and LLMs keep their own licences (Falcon-H1: TII Falcon License; SenseVoice: FunASR Model License).

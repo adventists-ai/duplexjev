@@ -110,7 +110,7 @@ DuplexJev-32B-Stress 在短音频上的真实输出（vLLM，两种选项顺序�
 现成 ASR 编码器的隐状态经连接器送入冻结的大模型；运行时声明的每个问题——*用户说完了吗？先说哪句垫话？说话的是谁？*——
 都读成**单个 token 上的闭集概率分布**：不做 ASR 解码，也不做文本解码。同一通电话的多个问题、乃至多通电话的问题，
 可以在同一次前向计算里一起完成。所有发布的模型都可以直接用 vLLM 部署（[模型](#模型)）；推荐
-**[DuplexJev-32B-Para](https://huggingface.co/adventists-ai/DuplexJev-32B-Para)**，显卡小用 **[DuplexJev-4B-Para](https://huggingface.co/adventists-ai/DuplexJev-4B-Para)**。
+**[DuplexJev-27B](https://huggingface.co/adventists-ai/DuplexJev-27B)**（v2.0，Apache-2.0），显卡小用 **[DuplexJev-4B-Para](https://huggingface.co/adventists-ai/DuplexJev-4B-Para)**。
 
 ```
 音频 ──► Qwen3-ASR-0.6B 编码器（冻结）
@@ -205,7 +205,7 @@ python -c "from duplexjev.remote import ApiClient; print(ApiClient('https://api.
 **社区项目：**[livekit-plugins-duplexjev-detectors](https://di-osc.github.io/livekit-plugins-chinese/plugins/duplexjev-detectors)，由 [@di-osc](https://github.com/di-osc) 维护：基于 DuplexJev 的 LiveKit 话轮检测与打断检测插件，在 livekit-plugins-duplexjev 的话轮检测能力基础上增加打断检测。
 
 > 🏢 **要用在产品里？** AI降临派的全双工对话接口已服务 **300 多款 AI 硬件、10 万多台终端**。
-> 呼叫中心、车载助手、智能硬件、语音 Agent 平台：权重为 CC BY-NC 4.0，我们提供**商用授权和托管的
+> 呼叫中心、车载助手、智能硬件、语音 Agent 平台：DuplexJev-27B 为 Apache-2.0（32B / 4B 系列为 CC BY-NC 4.0），我们提供**商用授权和托管的
 > Speech-to-Decision API**。联系 **jiejin@adventists.ai**。
 
 ⭐ **点个星**关注后续能力：图像 + 语音联合判断、开源全双工管线都在路上。
@@ -234,8 +234,8 @@ duplexjev quick call_zh.wav --api https://api.adventists.cn/duplexjev --lang zh
 **用自己的显卡**，vLLM 部署：
 
 ```bash
-pip install "vllm[audio]>=0.29" duplexjev-vllm
-vllm serve adventists-ai/DuplexJev-4B-Para --max-model-len 4096   # 大显卡换成 adventists-ai/DuplexJev-32B-Para
+pip install "vllm[audio]>=0.29" "duplexjev-vllm>=0.5"
+vllm serve adventists-ai/DuplexJev-4B-Para --max-model-len 4096   # 80 GB 大显卡推荐换成 adventists-ai/DuplexJev-27B（新一代）
 duplexjev quick call.wav --vllm http://localhost:8000/v1 --lang zh   # 用默认判断表问自己的服务
 duplexjev gateway --vllm http://localhost:8000/v1 --port 8020        # 在前面套上这个网页 demo 和 HTTP API
 ```
@@ -302,19 +302,20 @@ python examples/vllm_vision_client.py clip.wav face.jpg
 
 ## 模型
 
-主推四个模型，每个都是**一个包含全部组件的仓库**（音频编码器 + 连接器 + 大模型），装一个小插件就能用
+主推五个模型，每个都是**一个包含全部组件的仓库**（音频编码器 + 连接器 + 大模型），装一个小插件就能用
 [vLLM](https://github.com/vllm-project/vllm) 部署（见[快速上手](#快速上手)）。提示词和插件都一样。
 
 | 模型 | 适用 | 显存 | 亮点 |
 |---|---|---|---|
-| ⭐ 🤗 [**DuplexJev-32B-Para**](https://huggingface.co/adventists-ai/DuplexJev-32B-Para) v1.5 | **综合最好**：能力最全，支持日语、韩语、越南语、泰语、阿拉伯语、俄语；整段音频都听进去；实时话轮最好 | 一张 80 GB 显卡 | Smart Turn 94.4 · eot-bench 英文 300 ms 误打断 17.7% · StressTest 85.3 |
+| 🆕 ⭐ 🤗 [**DuplexJev-27B**](https://huggingface.co/adventists-ai/DuplexJev-27B) v2.0 | **新一代，综合最好**：重音、韵律、实时话轮都强于 32B；能聊天、会边想边说出推理；**Apache-2.0** | 一张 80 GB 显卡 | Smart Turn 95.1 · eot-bench 300 ms 误打断 英 16.7% / 中 35.0% · MSPB 91.9 |
+| 🤗 [**DuplexJev-32B-Para**](https://huggingface.co/adventists-ai/DuplexJev-32B-Para) v1.5 | 上一代：能力最全，支持日语、韩语、越南语、泰语、阿拉伯语、俄语；整段音频都听进去；实时话轮最好 | 一张 80 GB 显卡 | Smart Turn 94.4 · eot-bench 英文 300 ms 误打断 17.7% · StressTest 85.3 |
 | ⭐ 🤗 [**DuplexJev-4B-Para**](https://huggingface.co/adventists-ai/DuplexJev-4B-Para) v1.4 | **小显卡**，能力齐全，也能正常聊天；**实时话轮**接近 32B；`duplexjev` 默认模型 | 约 10 GB | Smart Turn 92.9 · eot-bench 英文 300 ms 误打断 21.8% · LISTEN 情绪 30.9 |
 | 🤗 [**DuplexJev-4B-Para-LiveTurn**](https://huggingface.co/adventists-ai/DuplexJev-4B-Para-LiveTurn) | 小显卡，给 LiveKit / Pipecat 语音 agent 做**实时话轮判断** | 约 10 GB | eot-bench 300 毫秒误打断：英 **25.5%** / 中 **38.8%**（Smart Turn v3.2：35.2 / 42.9） |
 | 🤗 [**DuplexJev-32B-Vision**](https://huggingface.co/adventists-ai/DuplexJev-32B-Vision)（预览） | **声音 + 画面**一起判断 | 一张 80 GB 显卡 | 重读词 vs 标红词 94.1 · 表情 vs 语气 93.5（只看图 50）· [试一试](https://huggingface.co/spaces/BitKnight/DuplexJev-Vision) |
 
 全部在[魔搭 ModelScope](https://www.modelscope.cn/organization/AdventistsAI) 有同名镜像（权重相同）：
 `modelscope download --model AdventistsAI/DuplexJev-32B-Para --local_dir ./DuplexJev-32B-Para`，然后 `vllm serve ./DuplexJev-32B-Para`。
-权重为 CC BY-NC 4.0；商用授权：jiejin@adventists.ai。
+权重：DuplexJev-27B 为 Apache-2.0；32B / 4B 系列为 CC BY-NC 4.0（商用授权：jiejin@adventists.ai）。
 
 **各版本成绩、版本间对比、专项和归档模型**（Stress、Turn、Gemma-31B）以及研究用连接器 checkpoint：**[docs/models_zh.md](docs/models_zh.md)**。
 
@@ -322,16 +323,23 @@ python examples/vllm_vision_client.py clip.wav face.jpg
 
 ## 最新动态
 
+- **2026-12-05** · 🤗 [**DuplexJev-27B（v2.0）**](https://huggingface.co/adventists-ai/DuplexJev-27B)：**新一代，Apache-2.0。**换成 27B 混合注意力底座，一张卡上比 32B 听得更多：韵律（MSPB）71.3 → **91.9**，重音含义（DEBATE）90.7 → **96.0**，中文话轮 300 ms 误打断 41.0 → **35.0%**，Smart Turn 测试集 **95.1%**。需要 `duplexjev-vllm>=0.5`。
 - **2026-11-06** · 🗣️ [**Sophon-Realtime v1**](https://github.com/adventists-ai/sophon-realtime/blob/main/README_CN.md)：DuplexJev 有了自己的声音。Sophon-Realtime v1 是基于 DuplexJev-32B-Para 的开源全双工语音模型：VoiceBench 82.8、Big Bench Audio 81.8%，两项都是开源全双工第一；聊到该笑、该叹气、嗓子干了的时候，它会自己笑、叹气、清嗓子。已于 2026 年 11 月 8 日发布（Apache-2.0），推荐从 [Tag 版](https://github.com/adventists-ai/sophon-realtime/blob/main/tag/README_CN.md)开始。
 - **2026-10-30** · 🎙️ [**tag-tts v1.1**](tag-tts/)：再做两轮强化学习（GRPO，DuplexJev 打分，重音用引导正样本）。重音落在标注词上 35.0 → **40.7%**，叹气 15.0 → **17.9%**，Seed-TTS 中 / 英 / 绕口令 1.27 / 1.96 / 6.24。直接替换 `llm.pt`，见 🤗 [Hugging Face](https://huggingface.co/adventists-ai/tag-tts) 和 [魔搭](https://www.modelscope.cn/models/AdventistsAI/tag-tts)。
 - **2026-11-04** · 🤗 [**DuplexJev-4B-Para v1.4**](https://huggingface.co/adventists-ai/DuplexJev-4B-Para)：**小模型也能做好实时话轮。**用完整配比、按真实音频长度一次训完，并加入 LiveTurn 的话轮数据：Smart Turn v3.2 测试集 71.0 → **92.9**，LiveKit eot-bench 300 ms 误打断英文 25.8 → **21.8%**、中文 42.9 → **39.6%**；情绪（LISTEN 25.6 → **30.9**，ESD 中文 90.8 → **95.0**）、重音（StressPresso 80.7 → **87.6**，DEBATE 87.7 → **91.8**）和咳嗽、叹气判断也都提升。需要 `duplexjev-vllm>=0.4`；v1.3 仍可用 revision `v1.3`。
 - **2026-11-03** · 🤗 [**DuplexJev-32B-Para v1.5**](https://huggingface.co/adventists-ai/DuplexJev-32B-Para)：**整段音频都听进去了。**此前所有基于 Qwen3-ASR 的 DuplexJev 都会丢掉每个 30 秒音频块末尾约 4%（编码器每秒出 6.5 个音频 token，而不是 6.25）。按真实长度重训后：话轮判断（Smart Turn 测试集 93.3 → **94.4**，中文 91.4 → **94.6**；eot-bench 英文 300 ms 误打断 20.4 → **17.7%**）、重音（StressTest 81.7 → **85.3**）、自然语音情绪（LISTEN 32.4 → **33.2**）和语音问答都有提升。需要 `duplexjev-vllm>=0.4` / `duplexjev>=0.7`（读取新的 `audio_full_length` 开关）。v1.4 仍可用 revision `v1.4`。[发布说明](research/2026-11-full-length_zh.md)。
+
+<details>
+<summary>更早的动态</summary>
+
 - **2026-10-29** · 🎙️ [**tag-tts**](tag-tts/)：**让 DuplexJev 当裁判。**用 DuplexJev-32B-Para 做奖励模型，强化学习训练 CosyVoice3-0.5B，让文本里的标签在流式合成中真正生效：笑声 62 → 100%，`<laughter>` 12 → 88%，咳嗽 42 → 79%，重音落在标注词上 28.6 → 35.0%；Seed-TTS 中 / 英错误率 1.53 / 2.58 → 1.29 / 2.02。权重（Apache-2.0）见 🤗 [Hugging Face](https://huggingface.co/adventists-ai/tag-tts) 和 [魔搭](https://www.modelscope.cn/models/AdventistsAI/tag-tts)；[`judge_tags.py`](tag-tts/judge_tags.py) 可以用 DuplexJev 给你自己的 TTS 打分。
 - **2026-10-22** · 🤗 [**DuplexJev-32B-Para v1.4**](https://huggingface.co/adventists-ai/DuplexJev-32B-Para) 和 [**DuplexJev-4B-Para v1.3**](https://huggingface.co/adventists-ai/DuplexJev-4B-Para)：日语成为第三语言（FLEURS 错误率 32B 32.7 → 11.6%，4B 35.8 → 17.2%；对话日语 11.1% / 13.1%）；32B 的韩语 31.8 → 7.6%、越南语 41.7 → 14.6%，中文副语言也明显提升。旧版本仍可按 revision 使用。[发布说明](research/2026-10-japanese_zh.md)。
 - **2026-10-21** · 🤗 [**DuplexJev-4B-Para v1.2**](https://huggingface.co/adventists-ai/DuplexJev-4B-Para)：能听懂日语、韩语、越南语、泰语（FLEURS 错误率 日语 59.6 → 35.8%，韩语 61.5 → 20.3%）；中文副语言大幅提升（喘气、咂嘴、笑声、吸鼻子、重读词，在留出说话人上从 57–65% 升到 81–95%）。公开副语言基准合计基本不变（47.6，v1.1 47.8）。[发布说明](research/2026-10-weak-languages_zh.md)。
 - **2026-10-15** · 🤗 [**DuplexJev-32B-Para v1.3**](https://huggingface.co/adventists-ai/DuplexJev-32B-Para)：听重音大幅提升（StressTest 71.5 → 86.5，MSPB 68.0 → 77.3）。公开副语言基准合计 **50.2**，Gemini 3.8 Flash 47.8。
 - **2026-10-15** · 🏆 用同一批题测了实时旗舰（Gemini 3.8 Live、GPT-realtime-2.1）和 GPT-audio-1.5；LiveKit eot-bench 补齐全部 14 种语言。
 - **2026-10-14** · 🤗 [**DuplexJev-4B-Para-LiveTurn**](https://huggingface.co/adventists-ai/DuplexJev-4B-Para-LiveTurn)：约 10 GB 显卡上的实时话轮判断。
+
+</details>
 
 全部发布记录：[docs/news_zh.md](docs/news_zh.md)。
 
@@ -528,7 +536,7 @@ checkpoint 用的是这套配方的早期版本。
 
 ## 许可
 
-代码：Apache-2.0（[LICENSE](LICENSE)）。完整模型（DuplexJev-32B、DuplexJev-4B、DuplexJev-Gemma-31B）：CC BY-NC 4.0，因为其中的连接器用情绪数据训练过。连接器权重：Apache-2.0；用情绪数据训练的（`-Emotion-` 和 `-Para-`）为 CC BY-NC 4.0，
+代码：Apache-2.0（[LICENSE](LICENSE)）。DuplexJev-27B（v2.0）：Apache-2.0。更早的完整模型（DuplexJev-32B、DuplexJev-4B、DuplexJev-Gemma-31B）：CC BY-NC 4.0，因为其中的连接器用情绪数据训练过。连接器权重：Apache-2.0；用情绪数据训练的（`-Emotion-` 和 `-Para-`）为 CC BY-NC 4.0，
 因为 ESD 仅限研究使用。qa100：CC-BY-4.0。冻结的编码器和大模型沿用各自的许可（Falcon-H1：TII Falcon License；
 SenseVoice：FunASR Model License）。部分训练语料（如 WenetSpeech、CoVoST 2）有非商用条款。详见 [NOTICE](NOTICE)。
 
