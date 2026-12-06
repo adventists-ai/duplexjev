@@ -231,7 +231,7 @@ python -c "from duplexjev.remote import ApiClient; print(ApiClient('https://api.
 
 ⭐ **Star the repo** to follow new abilities — image + voice and an open full-duplex pipeline are next.
 
-**Without a GPU** — ask our trial API (rate-limited, audio is not stored):
+**Without a GPU** — ask our hosted API (audio is not stored). `https://api.adventists.cn/duplexjev` serves **DuplexJev-27B (v2.0)**, `https://api.adventists.cn/duplexjev4b` serves the faster **DuplexJev-4B-Para**. Without a key: 10 requests per minute per IP. With an API key from the [console](https://api.adventists.cn/console/) (same key as the Sophon API, sign-up includes free credit): higher limits, billed per call — `ApiClient(url, api_key="sk-sophon-...")` or `Authorization: Bearer sk-sophon-...` ([docs](https://api.adventists.cn/console/docs#duplexjev)).
 
 ```bash
 pip install duplexjev
@@ -455,9 +455,9 @@ Both benchmarks ask the hard live question: the user has *just* gone quiet — f
 - Code: [`benchmarks/turn_detection/`](benchmarks/turn_detection); the context row uses
   [`eot_bench/duplexjev_ctx_adapter.py`](benchmarks/turn_detection/eot_bench/duplexjev_ctx_adapter.py).
 
-> **Reproducing these numbers.** They come from **DuplexJev-32B-Para v1.2**. Since 2026-10-13 the free trial API
-> serves the same model, so the plugin defaults already use it, but it is rate limited (30 requests per minute) and
-> served from mainland China, so for live agents and benchmark runs serve it yourself:
+> **Reproducing these numbers.** They come from **DuplexJev-32B-Para v1.2**. Since 2026-12-06 the hosted API serves
+> DuplexJev-27B (v2.0), which the plugin defaults now use; it is rate limited (10 requests per minute without a key) and
+> served from mainland China, so to reproduce the v1.2 numbers, and for live agents, serve it yourself:
 >
 > ```bash
 > pip install "vllm[audio]>=0.29" duplexjev-vllm "duplexjev[server]>=0.6"

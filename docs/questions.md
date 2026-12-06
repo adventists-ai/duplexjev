@@ -7,7 +7,7 @@ emotion, gender, ...) covers the common cases; this page is about writing your o
 
 ## Request and response
 
-Trial API (no key, 30 requests per minute per IP, clips up to 4 MB, audio is not stored):
+Hosted API (`/duplexjev` = DuplexJev-27B v2.0, `/duplexjev4b` = DuplexJev-4B-Para; clips up to 4 MB, audio is not stored). Without a key: 10 requests per minute per IP. With a key from the [console](https://api.adventists.cn/console/) (`Authorization: Bearer sk-sophon-...`): per-organization limits, billed per call ([docs](https://api.adventists.cn/console/docs#duplexjev)):
 
 ```
 POST https://api.adventists.cn/duplexjev/v1/decide
@@ -99,5 +99,5 @@ def decide(path, questions, lang="en", url="https://api.adventists.cn/duplexjev"
         return json.load(r)["answers"]
 ```
 
-The trial API is rate-limited and hosted in China. For batch jobs or real-time agents, deploy your own server
+The hosted API is rate-limited (unless you use a key) and hosted in China. For batch jobs or real-time agents, deploy your own server
 ([README](../README.md#quick-start)).

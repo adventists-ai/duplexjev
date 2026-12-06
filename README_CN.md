@@ -218,7 +218,7 @@ python -c "from duplexjev.remote import ApiClient; print(ApiClient('https://api.
 
 ⭐ **点个星**关注后续能力：图像 + 语音联合判断、开源全双工管线都在路上。
 
-**不需要显卡**——直接调我们的试用 API（有限流，不保存音频）：
+**不需要显卡**——直接调我们的托管 API（不保存音频）。`https://api.adventists.cn/duplexjev` 是 **DuplexJev-27B（v2.0）**，`https://api.adventists.cn/duplexjev4b` 是更快的 **DuplexJev-4B-Para**。不带 key：每个 IP 每分钟 10 次；带 [控制台](https://api.adventists.cn/console/) 申请的 key（和 Sophon 接口同一把，注册送免费额度）：限额更高、按次计费，写法 `ApiClient(url, api_key="sk-sophon-...")` 或请求头 `Authorization: Bearer sk-sophon-...`（[接口文档](https://api.adventists.cn/console/docs#duplexjev)）。
 
 ```bash
 pip install duplexjev
@@ -417,8 +417,8 @@ Gemini 3.8 Live 0.5%，其他约 0）。脚本、题目列表和每个模型的�
 - 复现代码：[`benchmarks/turn_detection/`](benchmarks/turn_detection)；带上一句话那行用
   [`eot_bench/duplexjev_ctx_adapter.py`](benchmarks/turn_detection/eot_bench/duplexjev_ctx_adapter.py)。
 
-> **想测出上表的成绩，请这样跑。** 这些数来自 **DuplexJev-32B-Para v1.2**。从 2026-10-13 起免费试用 API 也换成了这个模型，
-> 插件默认就能用上；但试用 API 有限流（每分钟 30 次）、服务器在国内，实时 agent 和跑分建议自己部署：
+> **想测出上表的成绩，请这样跑。** 这些数来自 **DuplexJev-32B-Para v1.2**。从 2026-12-06 起托管 API 换成了 DuplexJev-27B（v2.0），
+> 插件默认用的就是它；托管 API 有限流（不带 key 每分钟 10 次）、服务器在国内，要复现 v1.2 的成绩或做实时 agent，建议自己部署：
 >
 > ```bash
 > pip install "vllm[audio]>=0.29" duplexjev-vllm "duplexjev[server]>=0.6"

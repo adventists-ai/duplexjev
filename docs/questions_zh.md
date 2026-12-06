@@ -6,7 +6,7 @@ DuplexJev 可以对一段音频回答任意选择题，一次前向就出结果�
 
 ## 请求与返回
 
-试用 API（免 key；每个 IP 每分钟 30 次；单个音频不超过 4 MB；服务端不保存音频）：
+托管 API（`/duplexjev` = DuplexJev-27B v2.0，`/duplexjev4b` = DuplexJev-4B-Para；单个音频不超过 4 MB；服务端不保存音频）。不带 key：每个 IP 每分钟 10 次；带 [控制台](https://api.adventists.cn/console/) 申请的 key（`Authorization: Bearer sk-sophon-...`）：按组织限额、按次计费（[接口文档](https://api.adventists.cn/console/docs#duplexjev)）：
 
 ```
 POST https://api.adventists.cn/duplexjev/v1/decide
@@ -91,4 +91,4 @@ def decide(path, questions, lang="zh", url="https://api.adventists.cn/duplexjev"
         return json.load(r)["answers"]
 ```
 
-试用 API 有限流，服务器在国内。批量跑或做实时 agent，建议自己部署（见 [README](../README_CN.md#快速上手)）。
+托管 API 不带 key 时有限流，服务器在国内。批量跑或做实时 agent，建议自己部署（见 [README](../README_CN.md#快速上手)）。
