@@ -257,7 +257,8 @@ How to write good questions (options, positions, templates): [docs/questions.md]
 
 ```bash
 pip install "vllm[audio]>=0.29" "duplexjev-vllm>=0.5"
-vllm serve adventists-ai/DuplexJev-4B-Para --max-model-len 4096   # or adventists-ai/DuplexJev-27B (80 GB GPU, best)
+vllm serve adventists-ai/DuplexJev-4B-Para --max-model-len 4096   # ~10 GB GPU
+# 80 GB GPU, best: vllm serve adventists-ai/DuplexJev-27B --max-model-len 4096 --chat-template-content-format string
 duplexjev quick call.wav --vllm http://localhost:8000/v1           # the default table against your server
 duplexjev gateway --vllm http://localhost:8000/v1 --port 8020      # this web demo + HTTP API in front of it
 ```

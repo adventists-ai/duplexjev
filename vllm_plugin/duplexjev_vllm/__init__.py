@@ -3,7 +3,7 @@
 Registered as a `vllm.general_plugins` entry point: `pip install duplexjev-vllm`, then
 `vllm serve adventists-ai/DuplexJev-27B`.
 """
-__version__ = "0.5.0"
+__version__ = "0.5.1"
 
 ARCH = "DuplexJevForConditionalGeneration"
 ARCHS = {ARCH: "duplexjev_vllm.model:DuplexJevForConditionalGeneration",

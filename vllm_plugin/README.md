@@ -5,7 +5,9 @@ vLLM plugin for [DuplexJev](https://github.com/adventists-ai/duplexjev) speech-d
 
 ```bash
 pip install "vllm[audio]>=0.29" "duplexjev-vllm>=0.5"
-vllm serve adventists-ai/DuplexJev-4B-Para --max-model-len 4096   # or adventists-ai/DuplexJev-27B (80 GB GPU)
+vllm serve adventists-ai/DuplexJev-4B-Para --max-model-len 4096
+# DuplexJev-27B (80 GB GPU) also needs the string content format:
+vllm serve adventists-ai/DuplexJev-27B --max-model-len 4096 --chat-template-content-format string
 ```
 
 The plugin registers the architectures `DuplexJevForConditionalGeneration` (all Qwen-based DuplexJev models: 32B-Para, 4B-Para, …) and,
@@ -29,8 +31,11 @@ was trained without padding clips to whole audio tokens; 0.5.0 turns that paddin
 (config key `"audio_align"`, override with `DJ_ALIGN=1` / `DJ_ALIGN=0`).
 
 ```bash
-vllm serve adventists-ai/DuplexJev-27B --max-model-len 4096
+vllm serve adventists-ai/DuplexJev-27B --max-model-len 4096 --chat-template-content-format string
 ```
+
+`--chat-template-content-format string` is required for DuplexJev-27B: its chat template would otherwise make vLLM
+treat the message content as an OpenAI list and reject the audio item (HTTP 400).
 
 ## Full-length audio tokens (0.4.0)
 

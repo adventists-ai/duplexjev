@@ -243,7 +243,8 @@ duplexjev quick call_zh.wav --api https://api.adventists.cn/duplexjev --lang zh
 
 ```bash
 pip install "vllm[audio]>=0.29" "duplexjev-vllm>=0.5"
-vllm serve adventists-ai/DuplexJev-4B-Para --max-model-len 4096   # 80 GB 大显卡推荐换成 adventists-ai/DuplexJev-27B（新一代）
+vllm serve adventists-ai/DuplexJev-4B-Para --max-model-len 4096   # 约 10 GB 显存
+# 80 GB 大显卡推荐新一代：vllm serve adventists-ai/DuplexJev-27B --max-model-len 4096 --chat-template-content-format string
 duplexjev quick call.wav --vllm http://localhost:8000/v1 --lang zh   # 用默认判断表问自己的服务
 duplexjev gateway --vllm http://localhost:8000/v1 --port 8020        # 在前面套上这个网页 demo 和 HTTP API
 ```

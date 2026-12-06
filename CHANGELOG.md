@@ -1,5 +1,10 @@
 # Changelog
 
+## duplexjev-vllm 0.5.1 (2026-12-06)
+
+- Docs only: DuplexJev-27B must be served with `--chat-template-content-format string` (otherwise every audio request
+  returns HTTP 400). The serve commands in the plugin README (PyPI page) and the main README now include it.
+
 ## duplexjev-vllm 0.5.0 (2026-12)
 
 - **DuplexJev-27B (v2.0) support.** New architecture `DuplexJevHybridForConditionalGeneration` for hybrid language models
