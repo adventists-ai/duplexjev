@@ -562,6 +562,21 @@ SenseVoice：FunASR Model License）。部分训练语料（如 WenetSpeech、Co
 }
 ```
 
+DuplexJev 的训练和评测用到了 [StressTest](https://github.com/slp-rl/StressTest)（句子重音）。如果引用我们的重音结果，也请引用：
+
+```bibtex
+@inproceedings{yosha-etal-2026-stresstest,
+  title     = {{S}tress{T}est: Can {YOUR} Speech {LM} Handle the Stress?},
+  author    = {Yosha, Iddo and Maimon, Gallil and Adi, Yossi},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2026},
+  year      = {2026},
+  pages     = {1264--1285},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2026.findings-acl.64/},
+  doi       = {10.18653/v1/2026.findings-acl.64}
+}
+```
+
 ## 致谢
 
 DuplexJev-32B 和 DuplexJev-4B 基于 [Qwen3-VL](https://github.com/QwenLM/Qwen3-VL)、[Qwen3](https://github.com/QwenLM/Qwen3)

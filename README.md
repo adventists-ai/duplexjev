@@ -611,6 +611,21 @@ Some training corpora (e.g. WenetSpeech, CoVoST 2) have non-commercial terms. Se
 }
 ```
 
+DuplexJev is trained and evaluated with [StressTest](https://github.com/slp-rl/StressTest) (sentence stress). If you use our stress results, please also cite:
+
+```bibtex
+@inproceedings{yosha-etal-2026-stresstest,
+  title     = {{S}tress{T}est: Can {YOUR} Speech {LM} Handle the Stress?},
+  author    = {Yosha, Iddo and Maimon, Gallil and Adi, Yossi},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2026},
+  year      = {2026},
+  pages     = {1264--1285},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2026.findings-acl.64/},
+  doi       = {10.18653/v1/2026.findings-acl.64}
+}
+```
+
 ## Acknowledgements
 
 DuplexJev-32B and DuplexJev-4B are built on [Qwen3-VL](https://github.com/QwenLM/Qwen3-VL),
